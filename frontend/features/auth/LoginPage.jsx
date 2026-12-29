@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 import { validateLoginForm } from '../../validations/authValidation.js';
 
 export default function LoginPage() {
   const { login, isConfigured } = useAuth();
+  useDocumentMeta({
+    title: 'Sign In — Room & Equipment Booking System',
+    description: 'Sign in to reserve meeting rooms and shared equipment across your company offices.',
+    robots: 'index, follow',
+  });
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || '/profile';

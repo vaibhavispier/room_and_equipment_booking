@@ -6,6 +6,7 @@ import SectionCard from '../../components/SectionCard.jsx';
 import StatCard from '../../components/StatCard.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 import { useTenant } from '../../hooks/useTenant.js';
 import { apiRequest } from '../../services/apiClient.js';
 
@@ -15,6 +16,12 @@ export default function DashboardPage() {
   const { selectedOffice } = useOutletContext() || {};
   const { accessToken, user } = useAuth();
   const { profile, activeTenant, currentRole } = useTenant();
+
+  useDocumentMeta({
+    title: 'Dashboard — Room & Equipment Booking System',
+    description: 'Manage room and equipment reservations, weekly quotas, and approvals.',
+    robots: 'noindex, nofollow',
+  });
 
   const [bookings, setBookings] = useState([]);
   const [resources, setResources] = useState([]);

@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /signup
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /offices
+Disallow: /resources
+Disallow: /book
+Disallow: /bookings
+Disallow: /approvals
+Disallow: /users
+Disallow: /audit-logs
+Disallow: /profile
+
+Sitemap: https://room-and-equipment-booking-hdz8.vercel.app/sitemap.xml

@@ -2,11 +2,17 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import NavIcon from '../../components/NavIcon.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 import { fetchMeContext } from '../../services/authService.js';
 import { validateLoginForm } from '../../validations/authValidation.js';
 
 export default function AdminLoginPage() {
   const { login, logout, isConfigured } = useAuth();
+  useDocumentMeta({
+    title: 'Admin Portal — Room & Equipment Booking System',
+    description: 'Administrator sign in portal.',
+    robots: 'noindex, nofollow',
+  });
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');

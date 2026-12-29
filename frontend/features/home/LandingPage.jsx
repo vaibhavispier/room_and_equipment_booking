@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import NavIcon from '../../components/NavIcon.jsx';
 import { APP_NAME, OFFICES } from '../../contants/appConstants.js';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 
 const FEATURES = [
   {
@@ -43,6 +44,13 @@ function getOfficeTime(date, timeZone) {
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [now, setNow] = useState(() => new Date());
+
+  useDocumentMeta({
+    title: 'Room & Equipment Booking System — Multi-Office Workspace Platform',
+    description:
+      'Reserve meeting rooms and shared equipment across Bengaluru, London, and New York with conflict prevention, 15-minute cleanup buffers, and role-based approvals.',
+    robots: 'index, follow',
+  });
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 30000);
